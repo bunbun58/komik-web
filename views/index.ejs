@@ -1,0 +1,59 @@
+<%- include('partials/header', { title: title }) %>
+
+<div class="hero-section">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Selamat Datang di KomikWeb</h1>
+      <p>Baca komik favoritmu secara gratis!</p>
+    </div>
+  </div>
+</div>
+
+<section class="latest-updates">
+  <div class="container">
+    <h2 class="section-title">Latest Updates</h2>
+    <div class="chapter-grid">
+      <% latest.forEach(chapter => { %>
+        <div class="chapter-card">
+          <a href="/comic/<%= chapter.comic_slug %>">
+            <img src="<%= chapter.cover_image %>" alt="<%= chapter.comic_title %>">
+          </a>
+          <div class="chapter-info">
+            <h3><a href="/comic/<%= chapter.comic_slug %>"><%= chapter.comic_title %></a></h3>
+            <p><a href="/read/<%= chapter.slug %>">Chapter <%= chapter.chapter_number %></a></p>
+            <span class="time-ago"><%= new Date(chapter.created_at).toLocaleDateString() %></span>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="popular-comics">
+  <div class="container">
+    <h2 class="section-title">Popular Comics</h2>
+    <div class="comic-grid">
+      <% popular.forEach(comic => { %>
+        <div class="comic-card">
+          <a href="/comic/<%= comic.slug %>">
+            <img src="<%= comic.cover_image %>" alt="<%= comic.title %>">
+          </a>
+          <div class="comic-info">
+            <h3><a href="/comic/<%= comic.slug %>"><%= comic.title %></a></h3>
+            <div class="comic-meta">
+              <span class="type"><%= comic.type %></span>
+              <span class="rating"><i class="fas fa-star"></i> <%= comic.rating %></span>
+            </div>
+            <div class="comic-genres">
+              <% comic.genres.split(',').slice(0, 3).forEach(genre => { %>
+                <span class="genre-tag"><%= genre.trim() %></span>
+              <% }); %>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

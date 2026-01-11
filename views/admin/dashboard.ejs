@@ -1,0 +1,123 @@
+<%- include('../partials/header', { title: title }) %>
+
+<div class="admin-layout">
+  <div class="admin-sidebar">
+    <div class="sidebar-header">
+      <h2>Admin Panel</h2>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="/admin/dashboard" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="/admin/comics"><i class="fas fa-book"></i> Comics</a></li>
+        <li><a href="/admin/users"><i class="fas fa-users"></i> Users</a></li>
+        <li><a href="/"><i class="fas fa-home"></i> Back to Site</a></li>
+        <li><a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="admin-content">
+    <div class="admin-header">
+      <h1>Dashboard</h1>
+      <p>Welcome back, <strong><%= user.username %></strong>!</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-book"></i>
+        </div>
+        <div class="stat-info">
+          <h3><%= stats.comics %></h3>
+          <p>Total Comics</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-file-alt"></i>
+        </div>
+        <div class="stat-info">
+          <h3><%= stats.chapters %></h3>
+          <p>Total Chapters</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="stat-info">
+          <h3><%= stats.users %></h3>
+          <p>Total Users</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-sections">
+      <div class="dashboard-section">
+        <h2>Recent Comics</h2>
+        <div class="table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% recentComics.forEach(comic => { %>
+                <tr>
+                  <td><%= comic.id %></td>
+                  <td><%= comic.title %></td>
+                  <td><%= comic.type %></td>
+                  <td><%= comic.status %></td>
+                  <td>
+                    <a href="/comic/<%= comic.slug %>" class="btn-view" target="_blank">View</a>
+                    <a href="/admin/comics/edit/<%= comic.id %>" class="btn-edit">Edit</a>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+        <div class="section-footer">
+          <a href="/admin/comics" class="btn-view-all">View All Comics</a>
+        </div>
+      </div>
+
+      <div class="dashboard-section">
+        <h2>Recent Chapters</h2>
+        <div class="table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Comic</th>
+                <th>Chapter</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% recentChapters.forEach(chapter => { %>
+                <tr>
+                  <td><%= chapter.id %></td>
+                  <td><%= chapter.comic_title %></td>
+                  <td>Chapter <%= chapter.chapter_number %></td>
+                  <td><%= new Date(chapter.created_at).toLocaleDateString() %></td>
+                  <td>
+                    <a href="/read/<%= chapter.slug %>" class="btn-view" target="_blank">View</a>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

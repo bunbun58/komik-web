@@ -1,0 +1,65 @@
+<%- include('../../partials/header', { title: title }) %>
+
+<div class="admin-layout">
+  <div class="admin-sidebar">
+    <div class="sidebar-header">
+      <h2>Admin Panel</h2>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="/admin/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="/admin/comics" class="active"><i class="fas fa-book"></i> Comics</a></li>
+        <li><a href="/admin/users"><i class="fas fa-users"></i> Users</a></li>
+        <li><a href="/"><i class="fas fa-home"></i> Back to Site</a></li>
+        <li><a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="admin-content">
+    <div class="admin-header">
+      <h1>Manage Comics</h1>
+      <a href="/admin/comics/add" class="btn-primary">Add New Comic</a>
+    </div>
+
+    <div class="table-container">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Cover</th>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Chapters</th>
+            <th>Views</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% comics.forEach(comic => { %>
+            <tr>
+              <td><%= comic.id %></td>
+              <td><img src="<%= comic.cover_image %>" alt="<%= comic.title %>" class="table-cover"></td>
+              <td><%= comic.title %></td>
+              <td><%= comic.type %></td>
+              <td><%= comic.status %></td>
+              <td>-</td>
+              <td><%= comic.views %></td>
+              <td>
+                <a href="/comic/<%= comic.slug %>" class="btn-view" target="_blank">View</a>
+                <a href="/admin/comics/edit/<%= comic.id %>" class="btn-edit">Edit</a>
+                <form action="/admin/comics/delete/<%= comic.id %>" method="POST" class="inline-form" onsubmit="return confirm('Are you sure you want to delete this comic?')">
+                  <button type="submit" class="btn-delete">Delete</button>
+                </form>
+                <a href="/admin/comics/<%= comic.id %>/chapters" class="btn-chapters">Chapters</a>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('../../partials/footer') %>

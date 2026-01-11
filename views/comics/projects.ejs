@@ -1,0 +1,37 @@
+<%- include('../partials/header', { title: title }) %>
+
+<div class="projects-page">
+  <div class="container">
+    <h1 class="page-title">All Projects</h1>
+    <div class="comics-grid">
+      <% comics.forEach(comic => { %>
+        <div class="comic-card">
+          <a href="/comic/<%= comic.slug %>">
+            <img src="<%= comic.cover_image %>" alt="<%= comic.title %>">
+          </a>
+          <div class="comic-info">
+            <h3><a href="/comic/<%= comic.slug %>"><%= comic.title %></a></h3>
+            <div class="comic-meta">
+              <span class="type"><%= comic.type %></span>
+              <span class="status"><%= comic.status %></span>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+
+    <% if (totalPages > 1) { %>
+      <div class="pagination">
+        <% for (let i = 1; i <= totalPages; i++) { %>
+          <% if (i === currentPage) { %>
+            <span class="current"><%= i %></span>
+          <% } else { %>
+            <a href="/projects?page=<%= i %>"><%= i %></a>
+          <% } %>
+        <% } %>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

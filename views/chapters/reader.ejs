@@ -1,0 +1,89 @@
+<%- include('../partials/header', { title: title }) %>
+
+<div class="reader-page">
+  <div class="container">
+    <div class="reader-header">
+      <div class="breadcrumb">
+        <a href="/">Home</a> &gt;
+        <a href="/comic/<%= comic.slug %>"><%= comic.title %></a> &gt;
+        <span>Chapter <%= chapter.chapter_number %></span>
+      </div>
+      <h1><%= comic.title %> - <%= chapter.title %></h1>
+    </div>
+
+    <div class="reader-controls">
+      <div class="control-nav">
+        <% if (prevChapter) { %>
+          <a href="/read/<%= prevChapter.slug %>" class="btn-prev">
+            <i class="fas fa-chevron-left"></i> Previous
+          </a>
+        <% } else { %>
+          <span class="btn-prev disabled">
+            <i class="fas fa-chevron-left"></i> Previous
+          </span>
+        <% } %>
+
+        <div class="chapter-select">
+          <select id="chapterDropdown" onchange="window.location.href = this.value">
+            <% allChapters.forEach(ch => { %>
+              <option value="/read/<%= ch.slug %>" <%= ch.id === chapter.id ? 'selected' : '' %>>
+                Chapter <%= ch.chapter_number %>
+              </option>
+            <% }); %>
+          </select>
+        </div>
+
+        <% if (nextChapter) { %>
+          <a href="/read/<%= nextChapter.slug %>" class="btn-next">
+            Next <i class="fas fa-chevron-right"></i>
+          </a>
+        <% } else { %>
+          <span class="btn-next disabled">
+            Next <i class="fas fa-chevron-right"></i>
+          </span>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="reader-content">
+      <% images.forEach((image, index) => { %>
+        <div class="page-container">
+          <img src="<%= image %>" alt="Page <%= index + 1 %>" loading="lazy">
+          <% if (index < images.length - 1) { %>
+            <div class="page-break"></div>
+          <% } %>
+        </div>
+      <% }); %>
+    </div>
+
+    <div class="reader-controls bottom">
+      <div class="control-nav">
+        <% if (prevChapter) { %>
+          <a href="/read/<%= prevChapter.slug %>" class="btn-prev">
+            <i class="fas fa-chevron-left"></i> Previous Chapter
+          </a>
+        <% } else { %>
+          <span class="btn-prev disabled">
+            <i class="fas fa-chevron-left"></i> Previous Chapter
+          </span>
+        <% } %>
+
+        <% if (nextChapter) { %>
+          <a href="/read/<%= nextChapter.slug %>" class="btn-next">
+            Next Chapter <i class="fas fa-chevron-right"></i>
+          </a>
+        <% } else { %>
+          <span class="btn-next disabled">
+            Next Chapter <i class="fas fa-chevron-right"></i>
+          </span>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="reader-footer">
+      <a href="/comic/<%= comic.slug %>">Back to Comic Info</a>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

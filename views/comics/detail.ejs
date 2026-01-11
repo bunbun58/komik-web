@@ -1,0 +1,54 @@
+<%- include('../partials/header', { title: title }) %>
+
+<div class="comic-detail-page">
+  <div class="container">
+    <div class="comic-header">
+      <div class="comic-cover">
+        <img src="<%= comic.cover_image %>" alt="<%= comic.title %>">
+      </div>
+      <div class="comic-info">
+        <h1><%= comic.title %></h1>
+        <div class="meta-info">
+          <span class="type"><%= comic.type %></span>
+          <span class="status"><%= comic.status %></span>
+          <span class="rating"><i class="fas fa-star"></i> <%= comic.rating %></span>
+          <span class="views"><i class="fas fa-eye"></i> <%= comic.views %></span>
+        </div>
+        <div class="comic-details">
+          <p><strong>Author:</strong> <%= comic.author || 'N/A' %></p>
+          <p><strong>Artist:</strong> <%= comic.artist || 'N/A' %></p>
+        </div>
+        <div class="genres">
+          <% comic.genres.split(',').forEach(genre => { %>
+            <a href="/genre/<%= genre.trim() %>" class="genre-tag"><%= genre.trim() %></a>
+          <% }); %>
+        </div>
+        <div class="description">
+          <h3>Synopsis</h3>
+          <p><%= comic.description %></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapters-list">
+      <h2>Chapters</h2>
+      <% if (chapters.length > 0) { %>
+        <div class="chapter-items">
+          <% chapters.forEach(chapter => { %>
+            <div class="chapter-item">
+              <a href="/read/<%= chapter.slug %>">
+                <span class="chapter-number">Chapter <%= chapter.chapter_number %></span>
+                <span class="chapter-title"><%= chapter.title %></span>
+              </a>
+              <span class="chapter-date"><%= new Date(chapter.created_at).toLocaleDateString() %></span>
+            </div>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <p>No chapters available yet.</p>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

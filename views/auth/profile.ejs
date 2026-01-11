@@ -1,0 +1,27 @@
+<%- include('../partials/header', { title: title }) %>
+
+<div class="profile-page">
+  <div class="container">
+    <div class="profile-box">
+      <h1>My Profile</h1>
+      <div class="profile-info">
+        <p><strong>Username:</strong> <%= user.username %></p>
+        <p><strong>Email:</strong> <%= user.email %></p>
+        <p><strong>Role:</strong> <%= user.role %></p>
+      </div>
+      <% if (user.role === 'admin') { %>
+        <div class="admin-links">
+          <a href="/admin/dashboard" class="btn-admin-panel">
+            <i class="fas fa-cog"></i> Go to Admin Dashboard
+          </a>
+        </div>
+      <% } %>
+      <div class="profile-actions">
+        <a href="/logout" class="btn-logout">Logout</a>
+        <a href="/" class="btn-home">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

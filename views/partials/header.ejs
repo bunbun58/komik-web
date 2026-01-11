@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - KomikWeb</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header class="main-header">
+    <div class="container">
+      <div class="logo">
+        <a href="/">
+          <h1>KomikWeb</h1>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/projects?type=latest">Latest</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <form class="search-form" action="/search" method="GET">
+          <input type="text" name="q" placeholder="Search comics..." required>
+          <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+        <% if (user) { %>
+          <div class="user-menu">
+            <a href="/profile" class="btn-user">
+              <i class="fas fa-user"></i> <%= user.username %>
+            </a>
+            <a href="/settings" class="btn-settings" title="Settings">
+              <i class="fas fa-cog"></i>
+            </a>
+            <% if (user.role === 'admin') { %>
+              <a href="/admin/dashboard" class="btn-admin">
+                <i class="fas fa-shield-alt"></i> Admin
+              </a>
+            <% } %>
+            <a href="/logout" class="btn-logout" title="Logout">
+              <i class="fas fa-sign-out-alt"></i>
+            </a>
+          </div>
+        <% } else { %>
+          <div class="auth-buttons">
+            <a href="/login" class="btn-login">Login</a>
+            <a href="/register" class="btn-register">Register</a>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </header>
+  <main>

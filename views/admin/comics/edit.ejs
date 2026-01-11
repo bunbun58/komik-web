@@ -1,0 +1,96 @@
+<%- include('../../partials/header', { title: title }) %>
+
+<div class="admin-layout">
+  <div class="admin-sidebar">
+    <div class="sidebar-header">
+      <h2>Admin Panel</h2>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a href="/admin/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="/admin/comics" class="active"><i class="fas fa-book"></i> Comics</a></li>
+        <li><a href="/admin/users"><i class="fas fa-users"></i> Users</a></li>
+        <li><a href="/"><i class="fas fa-home"></i> Back to Site</a></li>
+        <li><a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="admin-content">
+    <div class="admin-header">
+      <h1>Edit Comic</h1>
+      <a href="/admin/comics" class="btn-secondary">Back to Comics</a>
+    </div>
+
+    <div class="form-container">
+      <form action="/admin/comics/edit/<%= comic.id %>" method="POST" enctype="multipart/form-data">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="title">Title *</label>
+            <input type="text" id="title" name="title" value="<%= comic.title %>" required>
+          </div>
+          <div class="form-group">
+            <label for="type">Type</label>
+            <select id="type" name="type">
+              <option value="Manhwa" <%= comic.type === 'Manhwa' ? 'selected' : '' %>>Manhwa</option>
+              <option value="Manga" <%= comic.type === 'Manga' ? 'selected' : '' %>>Manga</option>
+              <option value="Manhua" <%= comic.type === 'Manhua' ? 'selected' : '' %>>Manhua</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <option value="Ongoing" <%= comic.status === 'Ongoing' ? 'selected' : '' %>>Ongoing</option>
+              <option value="Completed" <%= comic.status === 'Completed' ? 'selected' : '' %>>Completed</option>
+              <option value="Hiatus" <%= comic.status === 'Hiatus' ? 'selected' : '' %>>Hiatus</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rating">Rating</label>
+            <input type="number" id="rating" name="rating" min="0" max="10" step="0.1" value="<%= comic.rating || 0 %>">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="author">Author</label>
+            <input type="text" id="author" name="author" value="<%= comic.author || '' %>">
+          </div>
+          <div class="form-group">
+            <label for="artist">Artist</label>
+            <input type="text" id="artist" name="artist" value="<%= comic.artist || '' %>">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="genres">Genres (comma separated)</label>
+          <input type="text" id="genres" name="genres" value="<%= comic.genres || '' %>" placeholder="Action, Romance, Fantasy">
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="5"><%= comic.description || '' %></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="cover">Cover Image</label>
+          <input type="file" id="cover" name="cover" accept="image/*">
+          <small>Leave empty to keep current image</small>
+          <div class="current-cover">
+            <img src="<%= comic.cover_image %>" alt="Current cover" style="max-width: 200px;">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Update Comic</button>
+          <a href="/admin/comics" class="btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('../../partials/footer') %>

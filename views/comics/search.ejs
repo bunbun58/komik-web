@@ -1,0 +1,32 @@
+<%- include('../partials/header', { title: title }) %>
+
+<div class="search-page">
+  <div class="container">
+    <h1 class="page-title">Search Results for: "<%= query %>"</h1>
+
+    <% if (comics.length > 0) { %>
+      <div class="comics-grid">
+        <% comics.forEach(comic => { %>
+          <div class="comic-card">
+            <a href="/comic/<%= comic.slug %>">
+              <img src="<%= comic.cover_image %>" alt="<%= comic.title %>">
+            </a>
+            <div class="comic-info">
+              <h3><a href="/comic/<%= comic.slug %>"><%= comic.title %></a></h3>
+              <div class="comic-meta">
+                <span class="type"><%= comic.type %></span>
+                <span class="status"><%= comic.status %></span>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="no-results">
+        <p>No comics found matching your search.</p>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
